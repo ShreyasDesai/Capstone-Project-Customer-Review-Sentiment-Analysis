@@ -28,7 +28,7 @@ tests/                         Unit tests for prediction behaviour
 Requirements: Python 3.10+ and, for transformer fine-tuning, a CUDA GPU is recommended but not required.
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/ShreyasDesai/Capstone-Project-Customer-Review-Sentiment-Analysis.git
 cd customer-review-sentiment-analysis
 python -m venv .venv
 ```
