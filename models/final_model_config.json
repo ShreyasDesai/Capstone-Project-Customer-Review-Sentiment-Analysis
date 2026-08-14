@@ -1,7 +1,7 @@
 {
   "model_name": "TF-IDF + Logistic Regression",
   "model_kind": "sklearn_pipeline",
-  "model_path": "models/baseline_tfidf_logreg.joblib",
+  "model_path": "models\\baseline_tfidf_logreg.joblib",
   "threshold": 0.5,
   "human_review_band": [
     0.4,

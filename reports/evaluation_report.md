@@ -11,7 +11,9 @@
 
 A TF-IDF + Logistic Regression baseline and a fine-tuned DistilBERT classifier were trained on the IMDb Large Movie Review Dataset and compared on the same held-out test split under identical split logic and the same decision threshold (0.5). The baseline reaches **89.72% accuracy**, **F1 0.8994** and **ROC-AUC 0.9622** on 24,789 held-out reviews at **0.21 ms per review**.
 
-> **DistilBERT results are pending.** The transformer pipeline is implemented and tested (`src/train_transformer.py`); it needs one run on a machine with access to the Hugging Face Hub. Run `python -m src.train_transformer --sample-size 5000 --epochs 2` followed by `python -m src.make_reports`, and every table, chart and report in this repository updates automatically.
+The fine-tuned DistilBERT classifier reaches **87.54% accuracy**, **F1 0.8832** and **ROC-AUC 0.9586**, a change of **-0.0162 F1** against the baseline, at **131.29 ms per review**.
+
+**Selected for deployment: TF-IDF + Logistic Regression** - chosen on F1 on the held-out split, with inference latency and operational simplicity as tie-breakers.
 
 ---
 
@@ -19,14 +21,14 @@ A TF-IDF + Logistic Regression baseline and a fine-tuned DistilBERT classifier w
 
 | Metric | TF-IDF + Logistic Regression | DistilBERT (fine-tuned) |
 |---|---|---|
-| Accuracy | 0.8972 | _not yet trained_ |
-| Precision (positive) | 0.8837 | _not yet trained_ |
-| Recall (positive) | 0.9156 | _not yet trained_ |
-| F1 (positive) | 0.8994 | _not yet trained_ |
-| ROC-AUC | 0.9622 | _not yet trained_ |
-| PR-AUC | 0.9611 | _not yet trained_ |
-| Mean inference latency (ms/review) | 0.21 | _not yet trained_ |
-| Test reviews evaluated | 24,789 | _not yet trained_ |
+| Accuracy | 0.8972 | 0.8754 |
+| Precision (positive) | 0.8837 | 0.8334 |
+| Recall (positive) | 0.9156 | 0.9394 |
+| F1 (positive) | 0.8994 | 0.8832 |
+| ROC-AUC | 0.9622 | 0.9586 |
+| PR-AUC | 0.9611 | 0.9592 |
+| Mean inference latency (ms/review) | 0.21 | 131.29 |
+| Test reviews evaluated | 24,789 | 5,000 |
 
 ![Model comparison](figures/model_comparison.png)
 
@@ -69,7 +71,37 @@ Of 24,789 held-out reviews the model misses 1,050 genuinely negative-facing posi
 
 ### DistilBERT (fine-tuned)
 
-_not yet trained_.
+**Configuration**
+
+- `checkpoint`: distilbert-base-uncased
+- `epochs`: 2
+- `batch_size`: 16
+- `learning_rate`: 2e-05
+- `max_length`: 256
+- `weight_decay`: 0.01
+- `seed`: 42
+- `device`: cpu
+
+**Confusion matrix (held-out test split)**
+
+| | Predicted Negative | Predicted Positive |
+|---|---|---|
+| **Actual Negative** | 2,021 | 471 |
+| **Actual Positive** | 152 | 2,356 |
+
+Of 5,000 held-out reviews the model misses 152 genuinely negative-facing positives and raises 471 false positives.
+
+**Per-class performance**
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| Negative | 0.9301 | 0.8110 | 0.8665 | 2,492 |
+| Positive | 0.8334 | 0.9394 | 0.8832 | 2,508 |
+
+![Confusion matrix](figures/confusion_matrix_distilbert.png)
+![ROC curve](figures/roc_curve_distilbert.png)
+![Precision-recall curve](figures/pr_curve_distilbert.png)
+![Confidence distribution](figures/confidence_distribution_distilbert.png)
 
 ---
 
