@@ -1,0 +1,25 @@
+{
+  "model_name": "TF-IDF + Logistic Regression",
+  "model_kind": "sklearn_pipeline",
+  "model_path": "models/baseline_tfidf_logreg.joblib",
+  "threshold": 0.5,
+  "human_review_band": [
+    0.4,
+    0.6
+  ],
+  "labels": {
+    "0": "Negative",
+    "1": "Positive"
+  },
+  "max_sequence_length": null,
+  "selected_on": "F1 on the held-out IMDb test split",
+  "test_metrics": {
+    "accuracy": 0.8972,
+    "precision": 0.8837,
+    "recall": 0.9156,
+    "f1": 0.8994,
+    "roc_auc": 0.9622,
+    "pr_auc": 0.9611,
+    "mean_latency_ms": 0.21
+  }
+}

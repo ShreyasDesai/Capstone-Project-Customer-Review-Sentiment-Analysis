@@ -1,0 +1,27 @@
+# Full stack: REST API + Streamlit UI.
+#   docker compose -f docker/docker-compose.yml build
+#   docker compose -f docker/docker-compose.yml up
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    image: review-sentiment-api
+    container_name: review-sentiment-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.streamlit
+    image: review-sentiment-streamlit
+    container_name: review-sentiment-frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    environment:
+      - SENTIMENT_API_URL=http://api:8000
+    restart: unless-stopped

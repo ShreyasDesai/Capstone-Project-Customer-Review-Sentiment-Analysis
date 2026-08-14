@@ -1,15 +1,28 @@
+# Environments
 .venv/
+venv/
+.env
+
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.streamlit/
 .ipynb_checkpoints/
+
+# Streamlit
+.streamlit/
+
+# Large or regenerable data
 data/raw/
 data/processed/
-models/*.joblib
-models/transformer/
-reports/figures/
-reports/metrics_*.json
+data/external/*.csv
+
+# Transformer training scratch space (checkpoints, optimiser state)
+models/transformer_training/
+models/distilbert_imdb/
+
+# Keep the evaluation evidence and the small baseline artefact in version control:
+# reports/figures/, reports/metrics_*.json and models/*.joblib are intentionally tracked
+# so the results are reviewable without rerunning training.
 !models/.gitkeep
 !reports/.gitkeep
-.env
