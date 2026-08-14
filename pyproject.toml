@@ -4,10 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "customer-review-sentiment-analysis"
-version = "1.0.0"
-description = "IMDb review sentiment analysis with a TF-IDF baseline and DistilBERT fine-tuning pipeline."
+version = "2.0.0"
+description = "IMDb review sentiment analysis: TF-IDF baseline vs fine-tuned DistilBERT, served via FastAPI and Streamlit."
 requires-python = ">=3.10"
+readme = "README.md"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,112 @@
+{
+  "dataset": {
+    "train_rows": 19831,
+    "validation_rows": 4958,
+    "test_rows": 24789,
+    "negative_share_train": 0.4981,
+    "positive_share_train": 0.5019,
+    "duplicates_removed": 422,
+    "source": "local IMDb 50k CSV (imdb_50k.csv)"
+  },
+  "length": {
+    "mean_words": 230.0,
+    "median_words": 173,
+    "p95_words": 590,
+    "max_words": 2459,
+    "min_words": 8,
+    "share_over_256_words": 0.285,
+    "mean_words_negative": 228.9,
+    "mean_words_positive": 231.2
+  },
+  "tokens": {
+    "max_length": 256,
+    "mean_approx_tokens": 299.0,
+    "share_truncated": 0.4155
+  },
+  "top_words": {
+    "negative": [
+      [
+        "good",
+        5742
+      ],
+      [
+        "bad",
+        5692
+      ],
+      [
+        "because",
+        3915
+      ],
+      [
+        "first",
+        3320
+      ],
+      [
+        "too",
+        3268
+      ],
+      [
+        "plot",
+        3234
+      ],
+      [
+        "movies",
+        3217
+      ],
+      [
+        "acting",
+        3165
+      ],
+      [
+        "after",
+        2973
+      ],
+      [
+        "way",
+        2931
+      ]
+    ],
+    "positive": [
+      [
+        "good",
+        5661
+      ],
+      [
+        "great",
+        5007
+      ],
+      [
+        "first",
+        3553
+      ],
+      [
+        "love",
+        3402
+      ],
+      [
+        "best",
+        3299
+      ],
+      [
+        "because",
+        3144
+      ],
+      [
+        "way",
+        3112
+      ],
+      [
+        "many",
+        3087
+      ],
+      [
+        "life",
+        3050
+      ],
+      [
+        "films",
+        3007
+      ]
+    ]
+  }
+}

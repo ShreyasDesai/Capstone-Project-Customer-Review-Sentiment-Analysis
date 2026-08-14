@@ -1,0 +1,216 @@
+{
+  "model": "TF-IDF (1-2 grams) + Logistic Regression",
+  "model_family": "baseline",
+  "data_source": "local IMDb 50k CSV (imdb_50k.csv)",
+  "dataset_summary": {
+    "train_rows": 19831,
+    "validation_rows": 4958,
+    "test_rows": 24789,
+    "negative_share_train": 0.4981,
+    "positive_share_train": 0.5019,
+    "duplicates_removed": 422,
+    "source": "local IMDb 50k CSV (imdb_50k.csv)"
+  },
+  "hyperparameters": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "max_features": 80000,
+    "C": 1.0,
+    "class_weight": "balanced",
+    "seed": 42
+  },
+  "test_metrics": {
+    "accuracy": 0.8972,
+    "precision": 0.8837,
+    "recall": 0.9156,
+    "f1": 0.8994,
+    "roc_auc": 0.9622,
+    "pr_auc": 0.9611,
+    "threshold": 0.5,
+    "n_test": 24789,
+    "mean_latency_ms": 0.21,
+    "total_inference_seconds": 5.161
+  },
+  "confusion_matrix": [
+    [
+      10849,
+      1499
+    ],
+    [
+      1050,
+      11391
+    ]
+  ],
+  "top_features": {
+    "most_positive": [
+      [
+        "great",
+        7.1343
+      ],
+      [
+        "excellent",
+        5.0004
+      ],
+      [
+        "best",
+        3.8743
+      ],
+      [
+        "the best",
+        3.7483
+      ],
+      [
+        "amazing",
+        3.6807
+      ],
+      [
+        "perfect",
+        3.5676
+      ],
+      [
+        "wonderful",
+        3.5322
+      ],
+      [
+        "love",
+        3.386
+      ],
+      [
+        "fun",
+        3.2056
+      ],
+      [
+        "also",
+        3.1123
+      ],
+      [
+        "well",
+        3.0393
+      ],
+      [
+        "enjoyed",
+        3.0007
+      ],
+      [
+        "today",
+        2.9446
+      ],
+      [
+        "loved",
+        2.9194
+      ],
+      [
+        "brilliant",
+        2.911
+      ],
+      [
+        "favorite",
+        2.6994
+      ],
+      [
+        "is great",
+        2.5855
+      ],
+      [
+        "highly",
+        2.5805
+      ],
+      [
+        "hilarious",
+        2.5582
+      ],
+      [
+        "beautiful",
+        2.5437
+      ]
+    ],
+    "most_negative": [
+      [
+        "bad",
+        -7.379
+      ],
+      [
+        "worst",
+        -6.4295
+      ],
+      [
+        "the worst",
+        -5.3487
+      ],
+      [
+        "awful",
+        -5.1748
+      ],
+      [
+        "boring",
+        -4.9925
+      ],
+      [
+        "poor",
+        -4.5341
+      ],
+      [
+        "waste",
+        -4.5066
+      ],
+      [
+        "terrible",
+        -4.3295
+      ],
+      [
+        "nothing",
+        -4.2918
+      ],
+      [
+        "no",
+        -4.1494
+      ],
+      [
+        "worse",
+        -3.7649
+      ],
+      [
+        "horrible",
+        -3.5376
+      ],
+      [
+        "stupid",
+        -3.4809
+      ],
+      [
+        "script",
+        -3.2914
+      ],
+      [
+        "even",
+        -3.2622
+      ],
+      [
+        "dull",
+        -3.1084
+      ],
+      [
+        "minutes",
+        -3.0842
+      ],
+      [
+        "lame",
+        -2.989
+      ],
+      [
+        "ridiculous",
+        -2.9211
+      ],
+      [
+        "instead",
+        -2.8469
+      ]
+    ]
+  },
+  "artifact": "models/baseline_tfidf_logreg.joblib",
+  "warning": null
+}
